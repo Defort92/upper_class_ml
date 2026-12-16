@@ -7,50 +7,45 @@
   },
   "best_epochs": {
     "single_digit": 12,
-    "single_parity": 6,
-    "mtl_equal": 11,
-    "mtl_uncertainty": 10
+    "single_angle": 11,
+    "mtl_equal": 12,
+    "mtl_uncertainty": 12
   },
   "models": {
     "single_digit": {
-      "digit_loss": 0.9506304826259613,
-      "parity_loss": 0.6630032519340515,
-      "digit_accuracy": 0.6456,
-      "digit_macro_f1": 0.6391696270730626,
-      "parity_accuracy": 0.621,
-      "parity_macro_f1": 0.6019802438535773,
+      "digit_loss": 0.9797866840839387,
+      "digit_accuracy": 0.6356,
+      "digit_macro_f1": 0.6271716598808289,
       "digit_weight": 1.0,
-      "parity_weight": 1.0
+      "angle_weight": 0.0
     },
-    "single_parity": {
-      "digit_loss": 2.3469292221069336,
-      "parity_loss": 0.3985161723136902,
-      "digit_accuracy": 0.0448,
-      "digit_macro_f1": 0.031110400484430957,
-      "parity_accuracy": 0.8078,
-      "parity_macro_f1": 0.8068262109292945,
-      "digit_weight": 1.0,
-      "parity_weight": 1.0
+    "single_angle": {
+      "angle_loss": 0.0033564561179832177,
+      "angle_mae_deg": 1.9252095584869384,
+      "angle_rmse_deg": 2.6070718515062095,
+      "digit_weight": 0.0,
+      "angle_weight": 1.0
     },
     "mtl_equal": {
-      "digit_loss": 0.9659159353733062,
-      "parity_loss": 0.391971586894989,
-      "digit_accuracy": 0.643,
-      "digit_macro_f1": 0.6342498965643563,
-      "parity_accuracy": 0.8172,
-      "parity_macro_f1": 0.8162260273487841,
+      "digit_loss": 0.9952285668373108,
+      "angle_loss": 0.011705271210847077,
+      "digit_accuracy": 0.618,
+      "digit_macro_f1": 0.6100491200221996,
+      "angle_mae_deg": 3.783067735671997,
+      "angle_rmse_deg": 4.8685905765391,
       "digit_weight": 1.0,
-      "parity_weight": 1.0
+      "angle_weight": 1.0
     },
     "mtl_uncertainty": {
-      "digit_loss": 0.9729942589759827,
-      "parity_loss": 0.39170221819877626,
-      "digit_accuracy": 0.64,
-      "digit_macro_f1": 0.6332877462485843,
-      "parity_accuracy": 0.8232,
-      "parity_macro_f1": 0.8230049089308199,
-      "digit_weight": 1.1301493644714355,
-      "parity_weight": 2.0521509647369385
+      "digit_loss": 0.9992558333873749,
+      "angle_loss": 0.010245856294608412,
+      "digit_accuracy": 0.6156,
+      "digit_macro_f1": 0.6076633323428049,
+      "angle_mae_deg": 3.632153619003296,
+      "angle_rmse_deg": 4.554981777854005,
+      "digit_weight": 1.1074755191802979,
+      "angle_weight": 2.6855592727661133
     }
-  }
+  },
+  "zero_mae_deg": 22.685405731201172
 }

@@ -13,11 +13,12 @@ weight_decay: 0.0001
 d_model: 96
 num_heads: 4
 dropout: 0.15
+max_angle_deg: 45.0
 image_patch: 7
 audio_patch: 16
 modes:
 - single_digit
-- single_parity
+- single_angle
 - mtl_equal
 - mtl_uncertainty
 device: auto

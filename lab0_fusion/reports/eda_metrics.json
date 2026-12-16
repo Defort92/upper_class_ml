@@ -1,0 +1,95 @@
+{
+  "dataset": "AV-MNIST",
+  "train_examples": 60000,
+  "test_examples": 10000,
+  "train_class_counts": [
+    5923,
+    6742,
+    5958,
+    6131,
+    5842,
+    5421,
+    5918,
+    6265,
+    5851,
+    5949
+  ],
+  "test_class_counts": [
+    980,
+    1135,
+    1032,
+    1010,
+    982,
+    892,
+    958,
+    1028,
+    974,
+    1009
+  ],
+  "train_relative_spread": 0.22016666666666668,
+  "test_relative_spread": 0.243,
+  "statistics": {
+    "train images": {
+      "shape": [
+        60000,
+        784
+      ],
+      "dtype": "float64",
+      "sampled_examples": 2000,
+      "min": -233.63320103784451,
+      "max": 283.3911663044436,
+      "mean": -0.10496771282880177,
+      "std": 34.82226505105012
+    },
+    "train audio": {
+      "shape": [
+        60000,
+        112,
+        112
+      ],
+      "dtype": "uint8",
+      "sampled_examples": 2000,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 126.48590206473214,
+      "std": 48.10356507374835
+    },
+    "test images": {
+      "shape": [
+        10000,
+        784
+      ],
+      "dtype": "float64",
+      "sampled_examples": 2000,
+      "min": -222.01394470869207,
+      "max": 276.83020707753315,
+      "mean": 0.05863200242928413,
+      "std": 35.73118497959125
+    },
+    "test audio": {
+      "shape": [
+        10000,
+        112,
+        112
+      ],
+      "dtype": "uint8",
+      "sampled_examples": 2000,
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 125.40023066804847,
+      "std": 47.627906186464685
+    }
+  },
+  "sample_indices": [
+    1,
+    3,
+    5,
+    7,
+    2,
+    0,
+    13,
+    15,
+    17,
+    4
+  ]
+}

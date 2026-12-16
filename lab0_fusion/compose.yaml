@@ -1,0 +1,48 @@
+name: advanced-ml-lab0
+
+x-lab0: &lab0
+  image: advanced-ml-lab0:latest
+  build:
+    context: ..
+    dockerfile: lab0_fusion/docker/Dockerfile
+  working_dir: /workspace
+  volumes:
+    - ./data:/workspace/lab0_fusion/data
+    - ./outputs:/workspace/lab0_fusion/outputs
+    - ./reports:/workspace/lab0_fusion/reports
+
+services:
+  smoke:
+    <<: *lab0
+    command: ["lab0-fusion", "--config", "lab0_fusion/configs/smoke.yaml"]
+
+  lab:
+    <<: *lab0
+    command: ["lab0-fusion", "--config", "lab0_fusion/configs/full.yaml"]
+
+  lab-gpu:
+    <<: *lab0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: ["lab0-fusion", "--config", "lab0_fusion/configs/full.yaml"]
+
+  report:
+    <<: *lab0
+    command: ["lab0-report", "--run-dir", "lab0_fusion/outputs/latest"]
+
+  eda:
+    <<: *lab0
+    command: ["lab0-eda"]
+
+  test:
+    <<: *lab0
+    command: ["pytest", "lab0_fusion/tests"]
+
+  lint:
+    <<: *lab0
+    command: ["sh", "-lc", "ruff check . && mypy"]

@@ -1,0 +1,56 @@
+{
+  "device": "cpu",
+  "data": {
+    "train": 10000,
+    "val": 3000,
+    "test": 5000
+  },
+  "best_epochs": {
+    "single_digit": 12,
+    "single_parity": 6,
+    "mtl_equal": 11,
+    "mtl_uncertainty": 10
+  },
+  "models": {
+    "single_digit": {
+      "digit_loss": 0.9506304826259613,
+      "parity_loss": 0.6630032519340515,
+      "digit_accuracy": 0.6456,
+      "digit_macro_f1": 0.6391696270730626,
+      "parity_accuracy": 0.621,
+      "parity_macro_f1": 0.6019802438535773,
+      "digit_weight": 1.0,
+      "parity_weight": 1.0
+    },
+    "single_parity": {
+      "digit_loss": 2.3469292221069336,
+      "parity_loss": 0.3985161723136902,
+      "digit_accuracy": 0.0448,
+      "digit_macro_f1": 0.031110400484430957,
+      "parity_accuracy": 0.8078,
+      "parity_macro_f1": 0.8068262109292945,
+      "digit_weight": 1.0,
+      "parity_weight": 1.0
+    },
+    "mtl_equal": {
+      "digit_loss": 0.9659159353733062,
+      "parity_loss": 0.391971586894989,
+      "digit_accuracy": 0.643,
+      "digit_macro_f1": 0.6342498965643563,
+      "parity_accuracy": 0.8172,
+      "parity_macro_f1": 0.8162260273487841,
+      "digit_weight": 1.0,
+      "parity_weight": 1.0
+    },
+    "mtl_uncertainty": {
+      "digit_loss": 0.9729942589759827,
+      "parity_loss": 0.39170221819877626,
+      "digit_accuracy": 0.64,
+      "digit_macro_f1": 0.6332877462485843,
+      "parity_accuracy": 0.8232,
+      "parity_macro_f1": 0.8230049089308199,
+      "digit_weight": 1.1301493644714355,
+      "parity_weight": 2.0521509647369385
+    }
+  }
+}

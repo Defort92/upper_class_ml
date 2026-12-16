@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itmo-advanced-ml"
+version = "0.1.0"
+description = "Reproducible laboratory works for the ITMO Advanced ML course"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "gdown>=5.2,<6",
+  "numpy>=1.26,<3",
+  "PyYAML>=6.0,<7",
+  "torch>=2.4,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.13,<2",
+  "pytest>=8.3,<9",
+  "ruff>=0.8,<1",
+  "types-PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+lab0-fusion = "lab0_fusion.cli:main"
+lab0-report = "lab0_fusion.report:main"
+lab0-eda = "lab0_fusion.eda:main"
+
+[tool.setuptools.packages.find]
+where = ["lab0_fusion/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["lab0_fusion/tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["lab0_fusion"]
+mypy_path = ["lab0_fusion/src"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["gdown", "gdown.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN", "RUF"]
+ignore = ["ANN401", "E501"]

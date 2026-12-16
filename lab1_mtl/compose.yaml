@@ -1,0 +1,29 @@
+name: advanced-ml-lab1
+
+x-lab1: &lab1
+  image: advanced-ml-lab1:latest
+  build:
+    context: ..
+    dockerfile: lab1_mtl/docker/Dockerfile
+  working_dir: /workspace
+  volumes:
+    - ../lab0_fusion/data:/workspace/lab0_fusion/data
+    - ./outputs:/workspace/lab1_mtl/outputs
+    - ./reports:/workspace/lab1_mtl/reports
+
+services:
+  lab:
+    <<: *lab1
+    command: ["python", "-m", "lab1_mtl.main", "--config", "lab1_mtl/configs/full.yaml"]
+
+  smoke:
+    <<: *lab1
+    command: ["python", "-m", "lab1_mtl.main", "--config", "lab1_mtl/configs/smoke.yaml"]
+
+  test:
+    <<: *lab1
+    command: ["pytest", "lab1_mtl/tests"]
+
+  lint:
+    <<: *lab1
+    command: ["sh", "-lc", "ruff check lab1_mtl/src lab1_mtl/tests && mypy --config-file lab1_mtl/mypy.ini -p lab1_mtl"]

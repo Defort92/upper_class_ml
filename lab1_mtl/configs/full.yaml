@@ -1,0 +1,21 @@
+run_name: avmnist-mtl
+seed: 42
+data_root: lab0_fusion/data/avmnist
+download: true
+train_limit: 10000
+val_limit: 3000
+test_limit: 5000
+batch_size: 128
+epochs: 12
+patience: 4
+learning_rate: 0.001
+weight_decay: 0.0001
+d_model: 96
+num_heads: 4
+dropout: 0.15
+image_patch: 7
+audio_patch: 16
+modes: [single_digit, single_parity, mtl_equal, mtl_uncertainty]
+device: auto
+output_root: lab1_mtl/outputs
+report_root: lab1_mtl/reports

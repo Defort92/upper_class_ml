@@ -1,0 +1,32 @@
+run_name: smoke
+seed: 42
+
+data:
+  source: synthetic
+  root: lab0_fusion/data/avmnist
+  download: false
+  train_limit: 96
+  val_limit: 48
+  test_limit: 48
+  num_workers: 0
+
+model:
+  d_model: 32
+  num_heads: 4
+  dropout: 0.1
+  image_patch: 7
+  audio_patch: 16
+
+training:
+  models: [image_only, audio_only, cross_attention]
+  epochs: 1
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 1
+  device: cpu
+
+output:
+  root: lab0_fusion/outputs
+  report_root: lab0_fusion/reports
+  save_checkpoints: true

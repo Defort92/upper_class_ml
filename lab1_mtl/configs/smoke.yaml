@@ -1,0 +1,21 @@
+run_name: smoke
+seed: 42
+data_root: lab0_fusion/data/avmnist
+download: true
+train_limit: 512
+val_limit: 256
+test_limit: 256
+batch_size: 64
+epochs: 2
+patience: 2
+learning_rate: 0.001
+weight_decay: 0.0001
+d_model: 48
+num_heads: 4
+dropout: 0.1
+image_patch: 7
+audio_patch: 16
+modes: [single_digit, single_parity, mtl_equal, mtl_uncertainty]
+device: auto
+output_root: lab1_mtl/outputs
+report_root: lab1_mtl/reports

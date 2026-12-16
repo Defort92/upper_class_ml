@@ -1,0 +1,32 @@
+run_name: avmnist-cross-attention
+seed: 42
+
+data:
+  source: avmnist
+  root: lab0_fusion/data/avmnist
+  download: true
+  train_limit: 10000
+  val_limit: 3000
+  test_limit: 5000
+  num_workers: 2
+
+model:
+  d_model: 96
+  num_heads: 4
+  dropout: 0.15
+  image_patch: 7
+  audio_patch: 16
+
+training:
+  models: [image_only, audio_only, cross_attention]
+  epochs: 15
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 5
+  device: auto
+
+output:
+  root: lab0_fusion/outputs
+  report_root: lab0_fusion/reports
+  save_checkpoints: true

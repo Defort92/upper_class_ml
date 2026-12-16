@@ -1,0 +1,13 @@
+.git
+.idea
+.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+lab0_fusion/data
+lab0_fusion/outputs
+lab1_mtl/outputs
+lab2_rl/data
+lab2_rl/outputs
+graphify-out

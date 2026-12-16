@@ -1,0 +1,13 @@
+epochs: 50
+batch: 128
+width: 32
+lr: 0.0002
+steps: 1000
+ddim: 50
+dropout: 0.15
+ema: 0.999
+seed: 42
+per_class: 5500
+samples: 500
+repeats: 3
+judge_epochs: 5

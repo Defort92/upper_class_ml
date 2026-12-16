@@ -1,0 +1,11 @@
+x-wsl: &wsl
+  volumes:
+    - /usr/lib/wsl/drivers:/usr/lib/wsl/drivers:ro
+    - /usr/lib/wsl/lib:/usr/lib/wsl/lib:ro
+  environment:
+    LD_LIBRARY_PATH: /usr/lib/wsl/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+services:
+  preflight:
+    <<: *wsl
+  full:
+    <<: *wsl

@@ -22,3 +22,6 @@ lab2_rl/outputs/*
 !lab2_rl/outputs/.gitkeep
 
 graphify-out/
+lab3_diffusion/data/
+lab3_diffusion/outputs/
+lab3_diffusion/.env

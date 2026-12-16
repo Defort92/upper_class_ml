@@ -1,0 +1,37 @@
+name: advanced-ml-lab3
+x-base: &base
+  image: advanced-ml-lab3:latest
+  build:
+    context: ..
+    dockerfile: lab3_diffusion/Dockerfile
+  volumes:
+    - ${FASHION_RAW:-./data/FashionMNIST/raw}:/lab/data/FashionMNIST/raw
+    - ./outputs:/lab/outputs
+x-gpu: &gpu
+  <<: *base
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+services:
+  test:
+    <<: *base
+    command: ["pytest", "-q", "tests"]
+  lint:
+    <<: *base
+    command: ["sh","-c","ruff check src tests && ruff format --check src tests && mypy --config-file mypy.ini src tests"]
+  smoke:
+    <<: *base
+    command: ["python","-m","lab3.main","smoke","--device","cpu"]
+  preflight:
+    <<: *gpu
+    command: ["python","-m","lab3.main","preflight","--device","cuda"]
+  full:
+    <<: *gpu
+    command: ["python","-m","lab3.main","full","--device","cuda"]
+  report:
+    <<: *base
+    command: ["python","-m","lab3.main","report","--out","outputs/full"]
